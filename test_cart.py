@@ -12,6 +12,18 @@ def test_existing():
 # def test_remove_item():
 #     assert remove_item({"pen": 2, "book": 1}, "pen") == {"book": 1}
 
+def test_format_receipt():
+    cart = {"pen": 2, "book": 1}
+    prices = {"pen": 1.5, "book": 4.0}
+
+    expected = (
+        "pen x 2 = 3.0\n"
+        "book x 1 = 4.0\n"
+        "Total: 7.0"
+    )
+
+    assert format_receipt(cart, prices) == expected
+
 
 if __name__ == "__main__":
     # every test_* function in this file runs here

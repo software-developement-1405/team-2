@@ -19,3 +19,16 @@ def item_count(cart):
 
 def cheapest_price(prices):
     return min(prices.values())
+
+
+def format_receipt(cart, prices):
+    lines = []
+
+    for name, qty in cart.items():
+        item_total = prices[name] * qty
+        lines.append(f"{name} x {qty} = {item_total}")
+
+    lines.append(f"Total: {total_price(cart, prices)}")
+
+    return "\n".join(lines)
+
