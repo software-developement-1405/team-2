@@ -32,3 +32,9 @@ def format_receipt(cart, prices):
 
     return "\n".join(lines)
 
+def remove_item(cart, name):
+    if name not in cart:
+        raise KeyError(f"Item '{name}' not found in cart")
+    del cart[name]
+    return cart
+

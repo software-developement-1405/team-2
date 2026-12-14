@@ -1,4 +1,5 @@
 from cart import *
+from cart import ..., remove_item
 
 
 def test_existing():
@@ -31,3 +32,15 @@ if __name__ == "__main__":
         if name.startswith("test_") and callable(fn):
             fn()
     print("OK")
+
+    def test_remove_item(self):
+        cart = {"apple": 2, "banana": 1}
+        cart = remove_item(cart, "apple")
+        self.assertNotIn("apple", cart)
+        self.assertEqual(cart["banana"], 1)
+
+    def test_remove_nonexistent_item_raises(self):
+        cart = {"apple": 1}
+        with self.assertRaises(KeyError):
+            remove_item(cart, "orange")
+
