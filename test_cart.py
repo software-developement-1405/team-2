@@ -25,6 +25,10 @@ def test_remove_item():
     assert remove_item({"pen": 2, "book": 1}, "pen") == {"book": 1}
     assert remove_item({"book": 1}, "pen") == {"book": 1}
 
+def test_shipping_cost():
+    assert shipping_cost(49.99) == 4.99
+    assert shipping_cost(50) == 0
+
 
 if __name__ == "__main__":
     # every test_* function in this file runs here

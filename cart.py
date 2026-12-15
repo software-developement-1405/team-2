@@ -37,3 +37,5 @@ def remove_item(cart, name):
     return cart
 
 
+def shipping_cost(total):
+    return 0 if total >= 50 else 4.99
