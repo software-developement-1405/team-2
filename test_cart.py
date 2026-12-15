@@ -8,10 +8,6 @@ def test_existing():
     assert cheapest_price({"pen": 1.5, "book": 12.0}) == 1.5
 
 
-# Add one test function per story below, for example:
-# def test_remove_item():
-#     assert remove_item({"pen": 2, "book": 1}, "pen") == {"book": 1}
-
 def test_format_receipt():
     cart = {"pen": 2, "book": 1}
     prices = {"pen": 1.5, "book": 4.0}
@@ -23,6 +19,11 @@ def test_format_receipt():
     )
 
     assert format_receipt(cart, prices) == expected
+
+
+def test_remove_item():
+    assert remove_item({"pen": 2, "book": 1}, "pen") == {"book": 1}
+    assert remove_item({"book": 1}, "pen") == {"book": 1}
 
 
 if __name__ == "__main__":
