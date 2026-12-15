@@ -1,5 +1,4 @@
 from cart import *
-from cart import ..., remove_item
 
 
 def test_existing():
@@ -8,10 +7,6 @@ def test_existing():
     assert item_count({"pen": 2, "book": 1}) == 3
     assert cheapest_price({"pen": 1.5, "book": 12.0}) == 1.5
 
-
-# Add one test function per story below, for example:
-# def test_remove_item():
-#     assert remove_item({"pen": 2, "book": 1}, "pen") == {"book": 1}
 
 def test_format_receipt():
     cart = {"pen": 2, "book": 1}
@@ -26,21 +21,14 @@ def test_format_receipt():
     assert format_receipt(cart, prices) == expected
 
 
+def test_remove_item():
+    assert remove_item({"pen": 2, "book": 1}, "pen") == {"book": 1}
+    assert remove_item({"book": 1}, "pen") == {"book": 1}
+
+
 if __name__ == "__main__":
     # every test_* function in this file runs here
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
             fn()
     print("OK")
-
-    def test_remove_item(self):
-        cart = {"apple": 2, "banana": 1}
-        cart = remove_item(cart, "apple")
-        self.assertNotIn("apple", cart)
-        self.assertEqual(cart["banana"], 1)
-
-    def test_remove_nonexistent_item_raises(self):
-        cart = {"apple": 1}
-        with self.assertRaises(KeyError):
-            remove_item(cart, "orange")
-
