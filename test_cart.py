@@ -36,3 +36,11 @@ if __name__ == "__main__":
         if name.startswith("test_") and callable(fn):
             fn()
     print("OK")
+    
+    
+def test_price_with_vat():
+    assert price_with_vat(100) == 120.0
+    assert price_with_vat(50, 0.1) == 55.0
+    assert price_with_vat(10, 0.15) == 11.5
+    assert price_with_vat(10.123, 0.2) == 12.15
+
