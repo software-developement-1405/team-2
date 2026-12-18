@@ -29,6 +29,9 @@ def test_shipping_cost():
     assert shipping_cost(49.99) == 4.99
     assert shipping_cost(50) == 0
 
+def test_is_empty():
+    assert is_empty({}) is True
+    assert is_empty({"apple": 1}) is False
 
 if __name__ == "__main__":
     # every test_* function in this file runs here

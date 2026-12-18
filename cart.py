@@ -44,3 +44,6 @@ def shipping_cost(total):
 def price_with_vat(total, rate=0.2):
     result = total * (1 + rate)
     return round(result, 2)
+
+def is_empty(cart):
+    return len(cart) == 0
