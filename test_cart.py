@@ -33,6 +33,12 @@ def test_is_empty():
     assert is_empty({}) is True
     assert is_empty({"apple": 1}) is False
 
+def test_most_expensive_item():
+    prices = {"apple": 10, "banana": 25, "orange": 15}
+    cart = {"apple": 2, "banana": 1}
+    assert most_expensive_item(cart, prices) == "banana"
+    assert most_expensive_item({}, prices) is None
+
 if __name__ == "__main__":
     # every test_* function in this file runs here
     for name, fn in list(globals().items()):
