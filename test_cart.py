@@ -53,3 +53,9 @@ def test_price_with_vat():
     assert price_with_vat(10, 0.15) == 11.5
     assert price_with_vat(10.123, 0.2) == 12.15
 
+
+
+def test_apply_coupon_code():
+    assert apply_coupon_code(200, "OFF10") == 180.0
+    assert apply_coupon_code(200, "OFF20") == 160.0
+    assert apply_coupon_code(200, "XYZ") == 200
